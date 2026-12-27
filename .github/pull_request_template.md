@@ -1,112 +1,79 @@
-📌 Pull Request Template
-🔖 Title
+<!-- Read AGENTS.md before opening a PR. Every claim below must match the actual git diff. -->
 
-Clear and descriptive.
-Example:
+## ✅ Development Standard (required)
+- [ ] I followed [`AGENTS.md`](https://github.com/Teclavya/teclavya/blob/development/AGENTS.md) (workflow, gates, Definition of Done, topology, deploy)
+- [ ] Targets **`development`** (never `main`/`release`); PR is focused and reasonably sized
+- [ ] Definition of Done met (`specs/_templates/DOD_CHECKLIST.md`); design/LLD added for non-trivial work
 
-feat: add subscription renewal API
+## Summary
+<!-- What does this PR do and why? -->
 
-fix: resolve login token expiry issue
+## Scope
+- **In scope:** <!-- bullet list -->
+- **Out of scope / deferred:** <!-- explicitly list anything intentionally NOT changed here -->
 
-chore: update Dockerfile for production
+## Related Issues & Cross-Repo PRs
+<!-- Fixes #123 | Related #456 -->
+<!-- Paired PRs: e.g., Teclavya/mockInterview#118, Teclavya/teclavya-web#1799 -->
 
-📑 Description
+## Requirements Traceability
+<!-- Map each requirement or review item to the code and test that proves it -->
+| Req / Item | File / Symbol | Test / Proof | Status |
+|---|---|---|---|
+| <!-- e.g., Fail-closed A/V default --> | <!-- e.g., VoiceSessionGuardService.java --> | <!-- test name or screenshot --> | <!-- Done / Deferred --> |
 
-Summary: Short explanation of what this PR does.
+## Components Changed
+- [ ] Backend: <!-- service name(s) -->
+- [ ] Frontend: <!-- app name(s) -->
+- [ ] Infrastructure: <!-- deployment scripts, Docker, Nginx -->
 
-Context: Why this change is required.
+## Test Plan & Verification Evidence
+<!-- Paste the ACTUAL command and summary output — not just checkboxes.
+     Flag clearly if a run was filtered vs full-suite, or if CI is blocked (e.g., billing). -->
+- [ ] Unit tests pass (`command` → `X/Y passed`)
+- [ ] Typecheck / lint / build pass (`tsc --noEmit`, `npm run lint`, `mvn test-compile`, etc.)
+- [ ] Integration / E2E pass (if applicable)
+- [ ] CI status note: <!-- Running / Green / Blocked (reason) -->
 
-Implementation Notes: Key technical details, approaches, or design decisions.
+```text
+<!-- Paste concise test summary output here -->
+```
 
-✅ Pre-Submission Checklist
+## Visual Proof (Frontend / UI changes only)
+<!-- Delete or write "N/A — backend only" if no UI changed -->
+- [ ] Desktop screenshot attached (before / after)
+- [ ] Mobile screenshot attached (`<= 768px` or relevant breakpoint)
+- [ ] Empty / error / fallback state verified (no hardcoded placeholder data)
 
- Code builds successfully
+## Edge Cases, Failure Modes & Trade-offs
+<!-- Briefly note boundaries tested (null/empty, max limits, downstream failure) and any known limitations -->
 
- Lint/format checks pass (eslint, prettier, flake8, pylint, checkstyle, etc.)
+## Database Changes
+- [ ] No database changes
+- [ ] Flyway migration + rollback included (`V__` and `R__`), nullable/backward-compatible, no version collision
+- [ ] Verified migrate + rollback locally
 
- Unit tests written & passing (≥90% coverage where applicable)
+## Breaking Changes & Config
+- [ ] No breaking changes
+- [ ] API / DTO contract changes: <!-- describe or paste before/after JSON -->
+- [ ] Feature flags / env vars changed or added (note new defaults & which envs need overrides): <!-- list -->
+- [ ] Schema changes: <!-- describe -->
 
- Functional/integration tests written & passing (≥85% coverage where applicable)
+## Security & Observability
+- [ ] No secrets, tokens, or PII exposed in code or logs
+- [ ] Auth / input validation applied on new or modified endpoints/handlers
+- [ ] Key logs / metrics / alerts noted (if applicable)
 
- Secrets/tokens not exposed in code or config
+## Deploy Notes
+- [ ] No special deploy steps
+- [ ] Feature flag flips required: <!-- flag name + ON/OFF + env -->
+- [ ] Deploy-order constraint: <!-- e.g., deploy backend BEFORE rebuilding frontend -->
+- [ ] Manual / one-off steps: <!-- DDL, .env change, backfill -->
 
- CI/CD pipeline green
+## Rollback Impact
+- [ ] Safe to rollback (no destructive DB changes)
+- [ ] Rollback requires manual steps: <!-- exact command / R__ script -->
 
- Documentation updated (README, API docs, comments)
-
- No breaking changes (or clearly documented in Migration Notes)
-
-🧪 Testing Evidence
-
-Attach proof of validation:
-
-✅ Logs / Console output (test runs, build output)
-
-✅ Screenshots (UI changes, API Postman tests, Swagger outputs)
-
-✅ Curl/Postman examples (for APIs)
-
-📂 Related Issues / Tickets
-
-Link to JIRA / GitHub Issue / Task ID.
-Example:
-
-Fixes #123
-
-JIRA-456
-
-📌 Type of Change
-
- ✨ Feature
-
- 🐞 Bug Fix
-
- 🛠️ Refactor / Optimization
-
- 🧹 Chore (docs, CI/CD, configs)
-
- 🔒 Security Fix
-
-🔄 Dependencies
-
-Does this PR depend on any other PR/module?
-
-Example: Depends on PR #45 (wallet-service)
-
-👀 Reviewer Notes
-
-Anything specific for reviewers to check (logic, edge cases, architecture).
-
-📌 Tech-Specific Checks (Fill what applies)
-
-Node.js/React/Next.js:
-
- npm run lint & npm run test pass
-
- Environment variables validated (.env.example updated)
-
-Java/Spring Boot:
-
- mvn clean install or gradle build successful
-
- Checkstyle / PMD / SonarQube analysis passed
-
-Python (Flask/FastAPI/Django):
-
- pytest or unittest pass
-
- flake8 / pylint checks pass
-
-Solidity/Web3:
-
- truffle test / hardhat test pass
-
- Contracts audited for gas efficiency & security
-
-CI/CD / Infra:
-
- Docker build successful (docker build .)
-
- K8s manifests / Helm charts updated if needed
-
-⚠️ Reminder: PRs without filling mandatory sections (Description, Checklist, Testing Evidence) may be sent back for rework.
+## Self-Review Checklist
+- [ ] Checked full `git diff` against base branch — no unintended files, whitespace/CRLF churn, or unused imports
+- [ ] **Every claim in this PR description matches the actual files changed**
