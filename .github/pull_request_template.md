@@ -1,112 +1,38 @@
-📌 Pull Request Template
-🔖 Title
+<!-- Read AGENTS.md before opening a PR. Every claim below must match the actual git diff. -->
 
-Clear and descriptive.
-Example:
+## Summary & Scope
+- **What & Why:** <!-- Concise explanation of the change -->
+- **In Scope:** <!-- Bullet list -->
+- **Out of Scope / Known Limitations:** <!-- Explicitly list deferred work, edge cases, or known limitations -->
 
-feat: add subscription renewal API
+## Linked Issue, Spec & Risk Classification
+- **Issue:** <!-- Fixes #123 | Related #456 -->
+- **Specification:** <!-- Link to specs/<feature>/spec.md -->
+- **Risk Tier:** `Low` | `Medium` | `High`
+- **ADLC Level:** `Level 2` | `Level 3` | `Level 4` | `Level 5`
+- **Required Human Gates:** <!-- e.g., P1 Spec, P2 Design, Code Merge, Prod Deploy -->
 
-fix: resolve login token expiry issue
+## Requirements Traceability
+| Req / Item | File / Symbol | Verification Test / Proof | Status |
+|---|---|---|---|
+| `REQ-01` | | | |
 
-chore: update Dockerfile for production
+## Test Plan & Verification Evidence (Unfiltered)
+- [ ] Unfiltered unit/integration tests pass (`<command>` → `X/Y passed`, `0` skipped)
+- [ ] Coverage `>= 85%` on changed files (`<XX%>`)
+- [ ] Lint / typecheck / build pass (`<command>`)
+- [ ] Review evidence linked (`review-1-confirmatory.md`, `review-2-adversarial.md`)
 
-📑 Description
+```text
+<!-- Paste concise unfiltered test summary output here -->
+```
 
-Summary: Short explanation of what this PR does.
+## Security & Secret Checks
+- [ ] No secrets, `.env.*`, `*.pem`/`*.key`, or PII exposed in code, diffs, or logs
+- [ ] Input validation & deterministic auth/RBAC checks verified (no agent self-approval)
+- [ ] SAST / dependency scan clean (no High/Critical findings)
 
-Context: Why this change is required.
-
-Implementation Notes: Key technical details, approaches, or design decisions.
-
-✅ Pre-Submission Checklist
-
- Code builds successfully
-
- Lint/format checks pass (eslint, prettier, flake8, pylint, checkstyle, etc.)
-
- Unit tests written & passing (≥90% coverage where applicable)
-
- Functional/integration tests written & passing (≥85% coverage where applicable)
-
- Secrets/tokens not exposed in code or config
-
- CI/CD pipeline green
-
- Documentation updated (README, API docs, comments)
-
- No breaking changes (or clearly documented in Migration Notes)
-
-🧪 Testing Evidence
-
-Attach proof of validation:
-
-✅ Logs / Console output (test runs, build output)
-
-✅ Screenshots (UI changes, API Postman tests, Swagger outputs)
-
-✅ Curl/Postman examples (for APIs)
-
-📂 Related Issues / Tickets
-
-Link to JIRA / GitHub Issue / Task ID.
-Example:
-
-Fixes #123
-
-JIRA-456
-
-📌 Type of Change
-
- ✨ Feature
-
- 🐞 Bug Fix
-
- 🛠️ Refactor / Optimization
-
- 🧹 Chore (docs, CI/CD, configs)
-
- 🔒 Security Fix
-
-🔄 Dependencies
-
-Does this PR depend on any other PR/module?
-
-Example: Depends on PR #45 (wallet-service)
-
-👀 Reviewer Notes
-
-Anything specific for reviewers to check (logic, edge cases, architecture).
-
-📌 Tech-Specific Checks (Fill what applies)
-
-Node.js/React/Next.js:
-
- npm run lint & npm run test pass
-
- Environment variables validated (.env.example updated)
-
-Java/Spring Boot:
-
- mvn clean install or gradle build successful
-
- Checkstyle / PMD / SonarQube analysis passed
-
-Python (Flask/FastAPI/Django):
-
- pytest or unittest pass
-
- flake8 / pylint checks pass
-
-Solidity/Web3:
-
- truffle test / hardhat test pass
-
- Contracts audited for gas efficiency & security
-
-CI/CD / Infra:
-
- Docker build successful (docker build .)
-
- K8s manifests / Helm charts updated if needed
-
-⚠️ Reminder: PRs without filling mandatory sections (Description, Checklist, Testing Evidence) may be sent back for rework.
+## Deployment & Rollback Readiness
+- [ ] Target branch is `development` (never `release` or `main` directly)
+- [ ] No DB migration (or compensating `V__` / down-migration SQL tested locally)
+- [ ] Rollback command/procedure verified: <!-- e.g., `git revert <sha>` -->
